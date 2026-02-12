@@ -5,6 +5,7 @@ from telebot import types
 TOKEN = '8579452054:AAFrqYK0QI9gjYM5mZLdLq1igXxvPqF7M7U'
 bot = telebot.TeleBot(TOKEN)
 
+# Имя телеграм-бота  - @cars_perm_bot
 # Загрузка данных из CSV файла
 data = pd.read_csv('prices.csv')
 
