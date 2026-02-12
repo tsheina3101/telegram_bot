@@ -2,7 +2,6 @@ import telebot
 import pandas as pd
 from telebot import types
 
-
 TOKEN = '8579452054:AAFrqYK0QI9gjYM5mZLdLq1igXxvPqF7M7U'
 bot = telebot.TeleBot(TOKEN)
 
@@ -22,12 +21,12 @@ def main_menu(message):
 
 # Функция для поиска по дате
 def date_menu(message):
-    unique_dates = data['Дата'].unique() # выбор уникальных дат
+    unique_dates = data['Дата'].unique()  # выбор уникальных дат
     markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
-    for date in unique_dates: # создание меню с кнопками-датами
+    for date in unique_dates:  # создание меню с кнопками-датами
         btn = types.KeyboardButton(date)
         markup.add(btn)
-    btn_back = types.KeyboardButton("Назад") # кнопка для возврата
+    btn_back = types.KeyboardButton("Назад")  # кнопка для возврата
     markup.add(btn_back)
     bot.send_message(message.chat.id, "Выберите дату:", reply_markup=markup)
 
@@ -37,9 +36,9 @@ def handle_date_selection(message):
     selected_date = message.text
     # выбор из таблицы записей с указанной датой
     filtered_data = data[data['Дата'] == selected_date]
-    if not filtered_data.empty: # список не пустой
+    if not filtered_data.empty:  # список не пустой
         # сортировка по возрастанию цены
-        filtered_data = filtered_data.sort_values(by = "Стоимость")
+        filtered_data = filtered_data.sort_values(by="Стоимость")
         # преобразование даты в строку
         response = filtered_data.to_string(index=False)
     else:
@@ -83,20 +82,23 @@ def handle_price_selection(message):
     main_menu(message)
 
 
+# обработка команды /start
 @bot.message_handler(commands=['start'])
 def start_bot(message):
     main_menu(message)
 
+
+# обработка нажатия всех кнопок
 @bot.message_handler(content_types=['text'])
 def get_menu(message):
     if message.text == "Поиск по дате":
         date_menu(message)
     elif message.text == "Поиск по цене":
         price_menu(message)
-    elif message.text in data['Дата'].unique():
+    elif message.text in data['Дата'].unique():  # кнопка с датой
         handle_date_selection(message)
     elif message.text in ["Менее 1500000", "От 1500000 до 1700000", "От 1700000 до 1900000",
-                                          "Более 1900000"]:
+                          "Более 1900000"]:
         handle_price_selection(message)
     elif message.text == "Назад":
         main_menu(message)
@@ -104,6 +106,7 @@ def get_menu(message):
         bot.send_message(message.chat.id, "Спасибо за использование бота!", reply_markup=types.ReplyKeyboardRemove())
     else:
         bot.send_message(message.chat.id, "Неизвестная команда")
+
 
 # Запуск бота
 bot.polling(none_stop=True)
