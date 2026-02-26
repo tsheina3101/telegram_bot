@@ -2,7 +2,7 @@ import telebot
 import pandas as pd
 from telebot import types
 
-TOKEN = '8579452054:AAFrqYK0QI9gjYM5mZLdLq1igXxvPqF7M7U'
+TOKEN = '<ваш токен>'
 bot = telebot.TeleBot(TOKEN)
 
 # Имя телеграм-бота  - @cars_perm_bot
